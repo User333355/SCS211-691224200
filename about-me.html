@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahapab (สหภาพ) | Computer Science & Creative Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt (Thai) & Space Grotesk (English/Numbers) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        display: ['Space Grotesk', 'Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#090d16',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* CSS Variables for Dynamic Vibe Mode Switching */
+        :root {
+            --accent-primary: #3b82f6;   /* Electric Blue */
+            --accent-secondary: #06b6d4; /* Cyan */
+            --accent-glow: rgba(6, 182, 212, 0.35);
+            --accent-soft: rgba(59, 130, 246, 0.15);
+        }
+
+        [data-theme="gold"] {
+            --accent-primary: #f59e0b;   /* Royal Gold / Amber */
+            --accent-secondary: #eab308; /* Warm Yellow */
+            --accent-glow: rgba(245, 158, 11, 0.35);
+            --accent-soft: rgba(245, 158, 11, 0.15);
+        }
+
+        [data-theme="purple"] {
+            --accent-primary: #a855f7;   /* Neon Purple */
+            --accent-secondary: #ec4899; /* Vibrant Pink */
+            --accent-glow: rgba(168, 85, 247, 0.35);
+            --accent-soft: rgba(168, 85, 247, 0.15);
+        }
+
+        body {
+            background-color: #090d16;
+            color: #f8fafc;
+            font-family: 'Prompt', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Fine Tech Grid Texture */
+        .bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* Animated Background Orbs */
+        @keyframes floatOrb1 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(40px, -60px) scale(1.1); }
+            66% { transform: translate(-30px, 30px) scale(0.95); }
+        }
+        @keyframes floatOrb2 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-50px, -40px) scale(1.15); }
+        }
+
+        .orb-1 {
+            background: radial-gradient(circle, var(--accent-primary) 0%, transparent 70%);
+            animation: floatOrb1 14s ease-in-out infinite;
+            transition: background 0.6s ease;
+        }
+        .orb-2 {
+            background: radial-gradient(circle, var(--accent-secondary) 0%, transparent 70%);
+            animation: floatOrb2 18s ease-in-out infinite;
+            transition: background 0.6s ease;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.36);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .glass-card:hover {
+            border-color: var(--accent-secondary);
+            box-shadow: 0 12px 40px -10px var(--accent-glow);
+        }
+
+        /* Dynamic Accent Utilities */
+        .text-accent-gradient {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: all 0.5s ease;
+        }
+        .bg-accent-gradient {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            transition: all 0.5s ease;
+        }
+        .border-accent {
+            border-color: var(--accent-secondary);
+        }
+        .glow-accent {
+            box-shadow: 0 0 25px var(--accent-glow);
+        }
+
+        /* Typing Cursor Blink */
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.1em;
+            background-color: var(--accent-secondary);
+            margin-left: 4px;
+            vertical-align: middle;
+            animation: blink 0.8s infinite;
+        }
+
+        /* Audio Equalizer Bars */
+        @keyframes eqBar {
+            0%, 100% { height: 20%; }
+            50% { height: 100%; }
+        }
+        .eq-bar {
+            width: 3px;
+            border-radius: 9999px;
+            background: linear-gradient(to top, var(--accent-primary), var(--accent-secondary));
+            animation: eqBar 0.9s ease-in-out infinite;
+        }
+        .eq-paused .eq-bar {
+            animation-play-state: paused;
+            height: 25% !important;
+            transition: height 0.3s ease;
+        }
+
+        /* 3D Tilt Card Perspective */
+        .tilt-container {
+            perspective: 1200px;
+        }
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.15s ease-out;
+        }
+        .tilt-inner {
+            transform: translateZ(30px);
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Skill Pill Hover */
+        .skill-tag {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.25s ease;
+        }
+        .skill-tag:hover {
+            background: var(--accent-soft);
+            border-color: var(--accent-secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+
+        /* Mini-Game Floating Score Pop Animation */
+        @keyframes scoreFloat {
+            0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
+            100% { opacity: 0; transform: translate(-50%, -36px) scale(1.15); }
+        }
+        .score-popup {
+            position: absolute;
+            left: 50%;
+            top: 25%;
+            pointer-events: none;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            animation: scoreFloat 0.65s ease-out forwards;
+            z-index: 20;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090d16;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+    </style>
+</head>
+<body class="bg-grid-pattern min-h-screen relative selection:bg-cyan-500/30 selection:text-white">
+
+    <!-- Ambient Glowing Gradient Orbs -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="orb-1 absolute -top-24 -left-24 w-96 h-96 md:w-[520px] md:h-[520px] rounded-full opacity-25 blur-3xl"></div>
+        <div class="orb-2 absolute top-1/2 -right-24 w-80 h-80 md:w-[480px] md:h-[480px] rounded-full opacity-20 blur-3xl"></div>
+    </div>
+
+    <!-- Floating Glass Navbar -->
+    <header class="fixed top-4 left-0 right-0 z-50 px-4">
+        <nav class="max-w-5xl mx-auto glass-card rounded-2xl px-4 md:px-6 py-3 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#home" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-accent-gradient flex items-center justify-center font-display font-bold text-white shadow-lg group-hover:scale-105 transition-transform">
+                    S.
+                </div>
+                <span class="font-display font-bold text-lg tracking-tight text-white">Sahapab<span class="text-accent-gradient">.dev</span></span>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+                <a href="#home" class="hover:text-white transition-colors">หน้าแรก</a>
+                <a href="#about" class="hover:text-white transition-colors">เกี่ยวกับฉัน</a>
+                <a href="#skills" class="hover:text-white transition-colors">ทักษะ</a>
+                <a href="#minigame" class="hover:text-white transition-colors">โปรไฟล์ & เกม</a>
+                <a href="#contact" class="hover:text-white transition-colors">ติดต่อ</a>
+            </div>
+
+            <!-- Interactive Vibe Mode Switcher & Mobile Menu Button -->
+            <div class="flex items-center gap-3">
+                <div class="flex items-center gap-1.5 bg-slate-900/80 border border-white/10 rounded-full px-2.5 py-1.5" title="เปลี่ยนธีมสี (Vibe Mode)">
+                    <span class="text-[11px] text-slate-400 hidden sm:inline mr-1 font-display">Vibe:</span>
+                    <button onclick="setVibeTheme('cyan')" aria-label="Cyan Blue Theme" class="vibe-btn w-4 h-4 rounded-full bg-gradient-to-tr from-blue-500 to-cyan-400 ring-2 ring-white scale-110 transition-transform"></button>
+                    <button onclick="setVibeTheme('gold')" aria-label="Royal Gold Theme" class="vibe-btn w-4 h-4 rounded-full bg-gradient-to-tr from-amber-500 to-yellow-300 opacity-70 hover:opacity-100 transition-all"></button>
+                    <button onclick="setVibeTheme('purple')" aria-label="Neon Purple Theme" class="vibe-btn w-4 h-4 rounded-full bg-gradient-to-tr from-purple-500 to-pink-500 opacity-70 hover:opacity-100 transition-all"></button>
+                </div>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 transition-colors" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden max-w-5xl mx-auto mt-2 glass-card rounded-2xl p-4 flex flex-col gap-3 text-sm font-medium text-slate-200">
+            <a href="#home" class="mobile-link px-3 py-2 rounded-xl hover:bg-white/5 transition-colors">หน้าแรก</a>
+            <a href="#about" class="mobile-link px-3 py-2 rounded-xl hover:bg-white/5 transition-colors">เกี่ยวกับฉัน</a>
+            <a href="#skills" class="mobile-link px-3 py-2 rounded-xl hover:bg-white/5 transition-colors">ทักษะ</a>
+            <a href="#minigame" class="mobile-link px-3 py-2 rounded-xl hover:bg-white/5 transition-colors">โปรไฟล์ & เกม</a>
+            <a href="#contact" class="mobile-link px-3 py-2 rounded-xl hover:bg-white/5 transition-colors">ติดต่อ</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-28 md:pt-36 pb-20 space-y-28">
+
+        <!-- 1. HERO SECTION -->
+        <section id="home" class="min-h-[78vh] flex items-center">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center w-full">
+                
+                <!-- Left Column: Intro & CTA -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <!-- Glowing Status Pill -->
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-card border border-emerald-500/30 text-xs sm:text-sm font-medium text-emerald-300 shadow-lg">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                        </span>
+                        <span>อายุ 18 ปี • อนุกรรมการคณะวิทยาศาสตร์และเทคโนโลยี</span>
+                    </div>
+
+                    <!-- Display Title -->
+                    <div class="space-y-3">
+                        <h1 class="font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-tight text-white">
+                            สวัสดีครับ, ผม <span class="text-accent-gradient">สหภาพ ท้าวนาง</span>
+                        </h1>
+                        <div class="font-display text-xl sm:text-2xl md:text-3xl font-semibold text-slate-300 min-h-[2.4rem]">
+                            <span id="typing-text"></span><span class="typing-cursor"></span>
+                        </div>
+                    </div>
+
+                    <!-- Brief Intro -->
+                    <p class="text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        <span class="text-slate-200 font-medium">นายสหภาพ ท้าวนาง (Sahapab Thaonang)</span> รหัสนักศึกษา <span class="font-display text-cyan-300 font-medium">69122420010</span> อายุ 18 ปี นักศึกษาสาขาวิทยาการคอมพิวเตอร์ ชั้นปีที่ 1 ดำรงตำแหน่ง <span class="text-slate-200 font-medium">อนุกรรมการคณะวิทยาศาสตร์และเทคโนโลยี</span> และหัวหน้าห้อง ที่หลงใหลทั้งการพัฒนาเว็บและงานสร้างสรรค์ดิจิทัล
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#minigame" class="px-6 py-3.5 rounded-xl bg-accent-gradient text-white font-semibold text-sm sm:text-base shadow-lg hover:opacity-95 hover:-translate-y-0.5 transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-gamepad text-xs"></i>
+                            <span>เล่นมินิเกม & ดูข้อมูลฉัน</span>
+                        </a>
+                        <a href="#contact" class="px-6 py-3.5 rounded-xl glass-card text-slate-200 hover:text-white font-semibold text-sm sm:text-base hover:-translate-y-0.5 transition-all flex items-center gap-2">
+                            <i class="fa-regular fa-paper-plane text-xs"></i>
+                            <span>ติดต่อพูดคุย</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Stats Bar -->
+                    <div class="grid grid-cols-3 gap-4 pt-4 max-w-md mx-auto lg:mx-0 border-t border-white/10">
+                        <div>
+                            <div class="font-display text-2xl font-bold text-white">18 ปี</div>
+                            <div class="text-xs text-slate-400">วิทยาการคอมฯ ปี 1</div>
+                        </div>
+                        <div>
+                            <div class="font-display text-2xl font-bold text-accent-gradient">อนุกรรมการ</div>
+                            <div class="text-xs text-slate-400">คณะวิทยาศาสตร์ฯ</div>
+                        </div>
+                        <div>
+                            <div class="font-display text-2xl font-bold text-white">Leader</div>
+                            <div class="text-xs text-slate-400">หัวหน้าห้องประจำรุ่น</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive 3D-Tilt Glass Profile Card -->
+                <div class="lg:col-span-5 flex justify-center tilt-container">
+                    <div id="profile-tilt-card" class="tilt-card w-full max-w-sm glass-card rounded-3xl p-6 relative overflow-hidden group">
+                        <!-- Top Gradient Accent Strip -->
+                        <div class="absolute top-0 left-0 right-0 h-1.5 bg-accent-gradient"></div>
+
+                        <div class="tilt-inner space-y-5">
+                            <!-- Card Header: University Badge & Student ID -->
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-medium">
+                                    <i class="fa-solid fa-graduation-cap"></i>
+                                    <span>มรภ.วไลยอลงกรณ์ฯ</span>
+                                </span>
+                                <span class="font-display text-xs text-cyan-300 font-semibold bg-white/5 px-2.5 py-1 rounded-lg border border-white/10">ID: 69122420010</span>
+                            </div>
+
+                            <!-- Centered Static Profile Photo Frame -->
+                            <div class="flex justify-center">
+                                <div class="relative w-44 h-44 rounded-full p-1 bg-accent-gradient shadow-2xl">
+                                    <div class="w-full h-full rounded-full overflow-hidden bg-slate-900 relative">
+                                        <img id="profile-avatar-img"
+                                             src="https://i.postimg.cc/wTbh1d5G/IMG-2349.jpg"
+                                             alt="นายสหภาพ ท้าวนาง"
+                                             referrerpolicy="no-referrer"
+                                             onerror="handleAvatarError(this)"
+                                             class="w-full h-full object-cover"
+                                             style="object-position: 40% 30%;">
+                                    </div>
+                                    <span class="absolute bottom-2 right-2 w-4 h-4 rounded-full bg-emerald-400 ring-4 ring-slate-950" title="Online"></span>
+                                </div>
+                            </div>
+
+                            <!-- Name, Position & Student ID -->
+                            <div class="text-center space-y-1">
+                                <h2 class="font-display text-xl font-bold text-white">นายสหภาพ ท้าวนาง</h2>
+                                <p class="text-xs text-slate-300 font-medium">อนุกรรมการคณะวิทยาศาสตร์และเทคโนโลยี</p>
+                                <p class="text-[11px] text-slate-400">รหัสนักศึกษา <span class="font-display text-cyan-300 font-medium">69122420010</span> • อายุ 18 ปี</p>
+                            </div>
+
+                            <!-- Interactive Now Playing Equalizer Widget -->
+                            <div id="music-widget" onclick="toggleMusic(event)" class="p-3 rounded-2xl bg-slate-950/70 border border-white/10 hover:border-white/25 transition-all flex items-center justify-between gap-3 cursor-pointer">
+                                <div class="flex items-center gap-3">
+                                    <div id="music-icon-box" class="w-9 h-9 rounded-xl bg-accent-gradient flex items-center justify-center text-white text-xs shadow">
+                                        <i id="music-play-icon" class="fa-solid fa-pause"></i>
+                                    </div>
+                                    <div>
+                                        <div class="flex items-center gap-1.5">
+                                            <span class="text-[10px] uppercase tracking-wider font-display text-slate-400">Now Playing</span>
+                                            <span id="music-status-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                        </div>
+                                        <p class="text-xs font-medium text-white">Chill R&B Vibes</p>
+                                    </div>
+                                </div>
+
+                                <!-- Animated Equalizer Bars -->
+                                <div id="equalizer-bars" class="flex items-end gap-1 h-5 pr-1">
+                                    <span class="eq-bar" style="animation-delay: 0.1s"></span>
+                                    <span class="eq-bar" style="animation-delay: 0.4s"></span>
+                                    <span class="eq-bar" style="animation-delay: 0.2s"></span>
+                                    <span class="eq-bar" style="animation-delay: 0.5s"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 2. BENTO GRID "ABOUT ME" & SKILLS SECTION -->
+        <section id="about" class="space-y-8 reveal">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <span class="font-display text-xs uppercase tracking-widest text-accent-gradient font-semibold">About Me & Capabilities</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">รู้จักตัวตนและทักษะของผม</h2>
+                </div>
+                <p class="text-sm text-slate-400 max-w-md">
+                    ผสมผสานตรรกะการเขียนโปรแกรม เข้ากับบทบาทอนุกรรมการคณะวิทยาศาสตร์และเทคโนโลยี
+                </p>
+            </div>
+
+            <!-- Bento Grid Layout -->
+            <div id="skills" class="grid grid-cols-1 md:grid-cols-12 gap-5">
+                
+                <!-- Card 1: Education & Leadership (Span 7) -->
+                <div class="md:col-span-7 glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+                    <div class="space-y-4 relative z-10">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 text-xl">
+                            <i class="fa-solid fa-crown"></i>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white">การศึกษา & บทบาทในคณะ (Education & Role)</h3>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            ผม <span class="text-white font-semibold">นายสหภาพ ท้าวนาง</span> รหัสนักศึกษา <span class="font-display text-cyan-300 font-semibold">69122420010</span> อายุ <span class="text-white font-semibold">18 ปี</span> กำลังศึกษาอยู่สาขาวิชา <span class="text-white font-semibold">วิทยาการคอมพิวเตอร์ ชั้นปีที่ 1</span> คณะวิทยาศาสตร์และเทคโนโลยี <span class="text-amber-300 font-medium">มหาวิทยาลัยราชภัฏวไลยอลงกรณ์ ในพระบรมราชูปถัมภ์</span>
+                        </p>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            ปฏิบัติหน้าที่ในตำแหน่ง <span class="text-amber-300 font-medium">"อนุกรรมการคณะวิทยาศาสตร์และเทคโนโลยี"</span> ร่วมขับเคลื่อนกิจกรรมและโครงการของนักศึกษาในคณะ ควบคู่กับการทำหน้าที่ <span class="text-white font-medium">"หัวหน้าห้อง"</span> คอยประสานงานระหว่างอาจารย์และเพื่อนๆ ในรุ่นอย่างเต็มที่
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10 flex flex-wrap gap-2">
+                        <span class="text-xs px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 font-display">#ID69122420010</span>
+                        <span class="text-xs px-3 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20">#อนุกรรมการคณะวิทยาศาสตร์ฯ</span>
+                        <span class="text-xs px-3 py-1 rounded-full bg-white/5 text-slate-300 border border-white/10">#VRU #วิทยาการคอมพิวเตอร์</span>
+                        <span class="text-xs px-3 py-1 rounded-full bg-white/5 text-slate-300 border border-white/10">#ClassLeader</span>
+                    </div>
+                </div>
+
+                <!-- Card 2: Tech & Coding (Span 5) -->
+                <div class="md:col-span-5 glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400 text-xl">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white">Tech & Coding</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            พัฒนาเว็บแอปพลิเคชัน ระบบจัดการข้อมูลอัตโนมัติ และพื้นฐานการเขียนโปรแกรมเชิงโครงสร้าง
+                        </p>
+                    </div>
+                    <!-- Interactive Skill Tags -->
+                    <div class="mt-6 flex flex-wrap gap-2.5">
+                        <span class="skill-tag px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-200 flex items-center gap-2 cursor-default">
+                            <i class="fa-brands fa-html5 text-orange-400"></i> HTML5 / CSS3 / Responsive Web
+                        </span>
+                        <span class="skill-tag px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-200 flex items-center gap-2 cursor-default">
+                            <i class="fa-solid fa-terminal text-cyan-400"></i> C Programming
+                        </span>
+                        <span class="skill-tag px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-200 flex items-center gap-2 cursor-default">
+                            <i class="fa-solid fa-database text-indigo-400"></i> Database Systems
+                        </span>
+                        <span class="skill-tag px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-200 flex items-center gap-2 cursor-default">
+                            <i class="fa-solid fa-file-code text-emerald-400"></i> Google Apps Script
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Card 3: Design & Media (Span 6) -->
+                <div class="md:col-span-6 glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="w-12 h-12 rounded-2xl bg-pink-500/15 border border-pink-500/30 flex items-center justify-center text-pink-400 text-xl">
+                                <i class="fa-solid fa-pen-nib"></i>
+                            </div>
+                            <span class="text-xs font-display text-slate-400 bg-white/5 px-3 py-1 rounded-full">Visual & Content</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Design & Media</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            สร้างสรรค์งาน <span class="text-white font-medium">Graphic Design</span> ตั้งแต่การออกแบบโปสเตอร์ประชาสัมพันธ์ เสื้อกีฬาประจำคณะ ไปจนถึงการผลิตคอนเทนต์วิดีโอสั้นบน <span class="text-pink-300 font-medium">TikTok & Instagram</span>
+                        </p>
+                    </div>
+                    <div class="mt-5 flex flex-wrap gap-2">
+                        <span class="skill-tag text-xs px-3 py-1.5 rounded-lg text-slate-300">Poster Design</span>
+                        <span class="skill-tag text-xs px-3 py-1.5 rounded-lg text-slate-300">Sportswear Apparel</span>
+                        <span class="skill-tag text-xs px-3 py-1.5 rounded-lg text-slate-300">TikTok & IG Content</span>
+                    </div>
+                </div>
+
+                <!-- Card 4: Gear & Audio (Span 6) -->
+                <div class="md:col-span-6 glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-xl">
+                                <i class="fa-solid fa-sliders"></i>
+                            </div>
+                            <span class="text-xs font-display text-slate-400 bg-white/5 px-3 py-1 rounded-full">Tech Enthusiast</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Gear & Audio Setup</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            หลงใหลในเทคโนโลยีด้านระบบเสียงและอุปกรณ์ไลฟ์สตรีมมิ่ง การเซ็ตอัพ <span class="text-cyan-300 font-medium">Audio Interface</span>, ไมโครโฟน, การปรับแต่งเสียง และ <span class="text-white font-medium">Gadgets</span> ที่ช่วยเพิ่มประสิทธิภาพในการทำงาน
+                        </p>
+                    </div>
+                    <div class="mt-5 flex flex-wrap gap-2">
+                        <span class="skill-tag text-xs px-3 py-1.5 rounded-lg text-slate-300">Audio Interface</span>
+                        <span class="skill-tag text-xs px-3 py-1.5 rounded-lg text-slate-300">Live Streaming Setup</span>
+                        <span class="skill-tag text-xs px-3 py-1.5 rounded-lg text-slate-300">Modern Gadgets</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. PERSONAL PROFILE CARD & INTERACTIVE MINI-GAME SECTION -->
+        <section id="minigame" class="space-y-8 reveal">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="font-display text-xs uppercase tracking-widest text-accent-gradient font-semibold">Profile & Arcade Zone</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">ข้อมูลส่วนตัว & มินิเกมแก้เบื่อ</h2>
+                </div>
+                <p class="text-sm text-slate-400 max-w-md">
+                    ทำความรู้จักข้อมูลประจำตัวของผม พร้อมลองทดสอบความไวในเกมจับบั๊กกู้ระบบ!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                
+                <!-- Left Column: Sleek Personal Identity Dossier Card (Span 5) -->
+                <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 left-0 right-0 h-1 bg-accent-gradient"></div>
+                    
+                    <div class="space-y-5">
+                        <div class="flex items-center justify-between">
+                            <span class="inline-flex items-center gap-2 text-xs font-display uppercase tracking-wider text-slate-400">
+                                <i class="fa-solid fa-id-card text-cyan-400"></i>
+                                <span>Student & Committee ID</span>
+                            </span>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                                Active Member
+                            </span>
+                        </div>
+
+                        <div class="space-y-1">
+                            <h3 class="text-2xl font-bold text-white">นายสหภาพ ท้าวนาง</h3>
+                            <p class="font-display text-sm text-accent-gradient font-medium">Sahapab Thaonang</p>
+                        </div>
+
+                        <!-- Structured Personal Info List -->
+                        <div class="space-y-3 pt-2">
+                            <!-- Student ID Row (One-Click Copy) -->
+                            <button type="button" onclick="copyContact('69122420010')" title="คลิกเพื่อคัดลอกรหัสนักศึกษา" class="w-full p-3.5 rounded-2xl bg-slate-950/60 border border-cyan-500/20 hover:border-cyan-400/50 transition-all flex items-center justify-between gap-3 group text-left">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-sm">
+                                        <i class="fa-solid fa-hashtag"></i>
+                                    </div>
+                                    <span class="text-xs text-slate-400">รหัสนักศึกษา (Student ID)</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="font-display font-bold text-cyan-300 text-sm tracking-wide">69122420010</span>
+                                    <i class="fa-regular fa-copy text-xs text-slate-500 group-hover:text-cyan-300 transition-colors"></i>
+                                </div>
+                            </button>
+
+                            <div class="p-3.5 rounded-2xl bg-slate-950/60 border border-white/5 flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center text-sm">
+                                        <i class="fa-solid fa-cake-candles"></i>
+                                    </div>
+                                    <span class="text-xs text-slate-400">อายุ (Age)</span>
+                                </div>
+                                <span class="text-sm font-semibold text-white">18 ปี</span>
+                            </div>
+
+                            <div class="p-3.5 rounded-2xl bg-slate-950/60 border border-white/5 flex items-start justify-between gap-3">
+                                <div class="flex items-center gap-3 shrink-0">
+                                    <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-sm">
+                                        <i class="fa-solid fa-award"></i>
+                                    </div>
+                                    <span class="text-xs text-slate-400">ตำแหน่ง</span>
+                                </div>
+                                <span class="text-sm font-semibold text-amber-300 text-right">อนุกรรมการคณะวิทยาศาสตร์และเทคโนโลยี</span>
+                            </div>
+
+                            <div class="p-3.5 rounded-2xl bg-slate-950/60 border border-white/5 flex items-start justify-between gap-3">
+                                <div class="flex items-center gap-3 shrink-0">
+                                    <div class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-sm">
+                                        <i class="fa-solid fa-laptop-code"></i>
+                                    </div>
+                                    <span class="text-xs text-slate-400">สาขาวิชา</span>
+                                </div>
+                                <span class="text-sm font-semibold text-white text-right">วิทยาการคอมพิวเตอร์ ชั้นปีที่ 1</span>
+                            </div>
+
+                            <div class="p-3.5 rounded-2xl bg-slate-950/60 border border-white/5 flex items-start justify-between gap-3">
+                                <div class="flex items-center gap-3 shrink-0">
+                                    <div class="w-9 h-9 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center text-sm">
+                                        <i class="fa-solid fa-building-columns"></i>
+                                    </div>
+                                    <span class="text-xs text-slate-400">สังกัด</span>
+                                </div>
+                                <span class="text-xs sm:text-sm font-medium text-slate-200 text-right leading-snug">
+                                    คณะวิทยาศาสตร์และเทคโนโลยี มรภ.วไลยอลงกรณ์ ในพระบรมราชูปถัมภ์
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+                        <span>Motto: "Code with logic, Lead with heart."</span>
+                        <i class="fa-solid fa-terminal text-cyan-400"></i>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Mini-Game "Cyber Bug Hunter" (Span 7) -->
+                <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+                    <!-- Game Header & Scoreboard -->
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping"></span>
+                                    <h3 class="text-xl font-bold text-white">Cyber Bug Hunter <span class="text-sm font-normal text-slate-400">(เกมจับบั๊กกู้ระบบ)</span></h3>
+                                </div>
+                                <p class="text-xs text-slate-400 mt-1">
+                                    กดกำจัดบั๊ก <i class="fa-solid fa-bug text-rose-400"></i> (+10) เก็บดาวโค้ด <i class="fa-solid fa-star text-amber-400"></i> (+25) กาแฟ <i class="fa-solid fa-mug-hot text-cyan-400"></i> (+3วิ/+15) ระวังระเบิด <i class="fa-solid fa-bomb text-purple-400"></i> (-15)
+                                </p>
+                            </div>
+
+                            <!-- High Score Pill -->
+                            <div class="px-3.5 py-1.5 rounded-xl bg-slate-950/80 border border-amber-500/30 flex items-center gap-2">
+                                <i class="fa-solid fa-trophy text-amber-400 text-xs"></i>
+                                <span class="text-xs text-slate-400">สถิติสูงสุด:</span>
+                                <span id="game-highscore" class="font-display font-bold text-amber-300 text-sm">0</span>
+                            </div>
+                        </div>
+
+                        <!-- Live Stats Bar -->
+                        <div class="grid grid-cols-3 gap-3">
+                            <div class="p-3 rounded-2xl bg-slate-950/70 border border-white/10 text-center">
+                                <div class="text-[11px] text-slate-400 font-display uppercase">Score (คะแนน)</div>
+                                <div id="game-score" class="font-display text-2xl font-bold text-white mt-0.5">0</div>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-slate-950/70 border border-white/10 text-center">
+                                <div class="text-[11px] text-slate-400 font-display uppercase">Time (เวลา)</div>
+                                <div id="game-time" class="font-display text-2xl font-bold text-accent-gradient mt-0.5">30s</div>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-slate-950/70 border border-white/10 text-center">
+                                <div class="text-[11px] text-slate-400 font-display uppercase">Combo</div>
+                                <div id="game-combo" class="font-display text-2xl font-bold text-emerald-400 mt-0.5">x0</div>
+                            </div>
+                        </div>
+
+                        <!-- Countdown Progress Bar -->
+                        <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden border border-white/5">
+                            <div id="game-time-bar" class="h-full bg-accent-gradient transition-all duration-200" style="width: 100%"></div>
+                        </div>
+                    </div>
+
+                    <!-- 3x3 Interactive Cyber Grid -->
+                    <div class="relative my-5">
+                        <div id="cyber-grid" class="grid grid-cols-3 gap-3 sm:gap-4 max-w-md mx-auto">
+                            <!-- 9 Grid Nodes -->
+                            <button type="button" onclick="hitNode(0)" data-node="0" class="game-node aspect-square rounded-2xl bg-slate-950/80 border border-white/10 hover:border-white/25 flex items-center justify-center text-3xl sm:text-4xl relative overflow-hidden transition-all active:scale-95 select-none"></button>
+                            <button type="button" onclick="hitNode(1)" data-node="1" class="game-node aspect-square rounded-2xl bg-slate-950/80 border border-white/10 hover:border-white/25 flex items-center justify-center text-3xl sm:text-4xl relative overflow-hidden transition-all active:scale-95 select-none"></button>
+                            <button type="button" onclick="hitNode(2)" data-node="2" class="game-node aspect-square rounded-2xl bg-slate-950/80 border border-white/10 hover:border-white/25 flex items-center justify-center text-3xl sm:text-4xl relative overflow-hidden transition-all active:scale-95 select-none"></button>
+                            <button type="button" onclick="hitNode(3)" data-node="3" class="game-node aspect-square rounded-2xl bg-slate-950/80 border border-white/10 hover:border-white/25 flex items-center justify-center text-3xl sm:text-4xl relative overflow-hidden transition-all active:scale-95 select-none"></button>
+                            <button type="button" onclick="hitNode(4)" data-node="4" class="game-node aspect-square rounded-2xl bg-slate-950/80 border border-white/10 hover:border-white/25 flex items-center justify-center text-3xl sm:text-4xl relative overflow-hidden transition-all active:scale-95 select-none"></button>
+                            <button type="button" onclick="hitNode(5)" data-node="5" class="game-node aspect-square rounded-2xl bg-slate-950/80 border border-white/10 hover:border-white/25 flex items-center justify-center text-3xl sm:text-4xl relative overflow-hidden transition-all active:scale-95 select-none"></button>
+                            <button type="button" onclick="hitNode(6)" data-node="6" class="game-node aspect-square rounded-2xl bg-slate-950/80 border border-white/10 hover:border-white/25 flex items-center justify-center text-3xl sm:text-4xl relative overflow-hidden transition-all active:scale-95 select-none"></button>
+                            <button type="button" onclick="hitNode(7)" data-node="7" class="game-node aspect-square rounded-2xl bg-slate-950/80 border border-white/10 hover:border-white/25 flex items-center justify-center text-3xl sm:text-4xl relative overflow-hidden transition-all active:scale-95 select-none"></button>
+                            <button type="button" onclick="hitNode(8)" data-node="8" class="game-node aspect-square rounded-2xl bg-slate-950/80 border border-white/10 hover:border-white/25 flex items-center justify-center text-3xl sm:text-4xl relative overflow-hidden transition-all active:scale-95 select-none"></button>
+                        </div>
+
+                        <!-- Start / Game Over Overlay -->
+                        <div id="game-overlay" class="absolute inset-0 max-w-md mx-auto rounded-2xl bg-slate-950/85 backdrop-blur-md border border-white/15 flex flex-col items-center justify-center p-6 text-center space-y-4">
+                            <div id="game-overlay-icon" class="w-14 h-14 rounded-2xl bg-accent-gradient flex items-center justify-center text-white text-2xl shadow-lg">
+                                <i class="fa-solid fa-bug-slash"></i>
+                            </div>
+                            <div class="space-y-1">
+                                <h4 id="game-overlay-title" class="text-xl font-bold text-white">พร้อมกู้ระบบหรือยัง?</h4>
+                                <p id="game-overlay-desc" class="text-xs sm:text-sm text-slate-300">
+                                    คลิกจับบั๊กให้ไวที่สุดภายใน 30 วินาทีเพื่อทำลายสถิติ!
+                                </p>
+                            </div>
+                            <button type="button" onclick="startBugGame()" id="game-start-btn" class="px-6 py-3 rounded-xl bg-accent-gradient text-white font-semibold text-sm shadow-lg hover:opacity-95 hover:scale-105 transition-all flex items-center gap-2">
+                                <i class="fa-solid fa-play text-xs"></i>
+                                <span>เริ่มเกมเลย!</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="text-center text-[11px] text-slate-400">
+                        * รองรับทั้งการคลิกเมาส์และการแตะบนหน้าจอมือถือ (Touch Friendly)
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 4. CONTACT & SOCIAL CONNECT SECTION -->
+        <section id="contact" class="space-y-8 reveal">
+            <div class="glass-card rounded-3xl p-8 sm:p-12 relative overflow-hidden">
+                <div class="max-w-3xl mx-auto text-center space-y-4 mb-10">
+                    <span class="font-display text-xs uppercase tracking-widest text-accent-gradient font-semibold">Let's Connect</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">ร่วมงานหรือพูดคุยแลกเปลี่ยนไอเดีย</h2>
+                    <p class="text-slate-400 text-sm sm:text-base">
+                        คลิกที่การ์ดช่องทางด้านล่างเพื่อคัดลอกข้อมูลติดต่อได้ทันที ยินดีที่ได้รู้จักครับ!
+                    </p>
+                </div>
+
+                <!-- Interactive Social Cards (One-Click Copy) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    
+                    <!-- Instagram -->
+                    <button onclick="copyContact('@winderkub')" class="glass-card p-5 rounded-2xl text-left hover:-translate-y-1 transition-all group flex flex-col justify-between gap-4">
+                        <div class="flex items-center justify-between">
+                            <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 flex items-center justify-center text-white text-xl shadow-lg">
+                                <i class="fa-brands fa-instagram"></i>
+                            </div>
+                            <span class="text-xs text-slate-400 group-hover:text-white flex items-center gap-1 transition-colors">
+                                <i class="fa-regular fa-copy"></i> คัดลอก
+                            </span>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-400 font-display">Instagram</div>
+                            <div class="text-sm font-semibold text-white mt-0.5 truncate">@winderkub</div>
+                        </div>
+                    </button>
+
+                    <!-- TikTok -->
+                    <button onclick="copyContact('@winza_win')" class="glass-card p-5 rounded-2xl text-left hover:-translate-y-1 transition-all group flex flex-col justify-between gap-4">
+                        <div class="flex items-center justify-between">
+                            <div class="w-11 h-11 rounded-xl bg-slate-900 border border-white/15 flex items-center justify-center text-white text-xl shadow-lg">
+                                <i class="fa-brands fa-tiktok"></i>
+                            </div>
+                            <span class="text-xs text-slate-400 group-hover:text-white flex items-center gap-1 transition-colors">
+                                <i class="fa-regular fa-copy"></i> คัดลอก
+                            </span>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-400 font-display">TikTok</div>
+                            <div class="text-sm font-semibold text-white mt-0.5 truncate">@winza_win</div>
+                        </div>
+                    </button>
+
+                    <!-- Discord -->
+                    <button onclick="copyContact('winnazaza')" class="glass-card p-5 rounded-2xl text-left hover:-translate-y-1 transition-all group flex flex-col justify-between gap-4">
+                        <div class="flex items-center justify-between">
+                            <div class="w-11 h-11 rounded-xl bg-indigo-600 flex items-center justify-center text-white text-xl shadow-lg">
+                                <i class="fa-brands fa-discord"></i>
+                            </div>
+                            <span class="text-xs text-slate-400 group-hover:text-white flex items-center gap-1 transition-colors">
+                                <i class="fa-regular fa-copy"></i> คัดลอก
+                            </span>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-400 font-display">Discord</div>
+                            <div class="text-sm font-semibold text-white mt-0.5 truncate">winnazaza</div>
+                        </div>
+                    </button>
+
+                    <!-- Email -->
+                    <button onclick="copyContact('winnynakun@gmail.com')" class="glass-card p-5 rounded-2xl text-left hover:-translate-y-1 transition-all group flex flex-col justify-between gap-4">
+                        <div class="flex items-center justify-between">
+                            <div class="w-11 h-11 rounded-xl bg-accent-gradient flex items-center justify-center text-white text-xl shadow-lg">
+                                <i class="fa-regular fa-envelope"></i>
+                            </div>
+                            <span class="text-xs text-slate-400 group-hover:text-white flex items-center gap-1 transition-colors">
+                                <i class="fa-regular fa-copy"></i> คัดลอก
+                            </span>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-400 font-display">Email</div>
+                            <div class="text-sm font-semibold text-white mt-0.5 truncate">winnynakun@gmail.com</div>
+                        </div>
+                    </button>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Clean Footer -->
+    <footer class="relative z-10 border-t border-white/10 bg-slate-950/60 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="font-display font-bold text-white">นายสหภาพ ท้าวนาง</span>
+                <span>•</span>
+                <span>อนุกรรมการคณะวิทยาศาสตร์และเทคโนโลยี</span>
+            </div>
+            <p class="text-center sm:text-right">
+                Crafted with <span class="text-rose-400">♥</span> & Code • © 2026 All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Floating Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="glass-card px-5 py-3.5 rounded-2xl border border-emerald-500/40 shadow-2xl flex items-center gap-3">
+            <div class="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-sm">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <div>
+                <div class="text-sm font-semibold text-white">คัดลอกข้อมูลเรียบร้อยแล้ว!</div>
+                <div id="toast-subtext" class="text-xs text-slate-400 font-display">@winderkub</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        // 1. Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 2. Vibe Mode Theme Switcher
+        function setVibeTheme(theme) {
+            if (theme === 'cyan') {
+                document.documentElement.removeAttribute('data-theme');
+            } else {
+                document.documentElement.setAttribute('data-theme', theme);
+            }
+
+            // Update active button ring
+            const buttons = document.querySelectorAll('.vibe-btn');
+            buttons.forEach((btn, idx) => {
+                const themes = ['cyan', 'gold', 'purple'];
+                if (themes[idx] === theme) {
+                    btn.classList.add('ring-2', 'ring-white', 'scale-110');
+                    btn.classList.remove('opacity-70');
+                } else {
+                    btn.classList.remove('ring-2', 'ring-white', 'scale-110');
+                    btn.classList.add('opacity-70');
+                }
+            });
+        }
+
+        // 3. Typing Effect in Hero Section
+        const roles = [
+            "อนุกรรมการคณะวิทยาศาสตร์และเทคโนโลยี",
+            "Computer Science Student",
+            "Class Leader (หัวหน้าห้อง)",
+            "Web & Graphic Creator"
+        ];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingEl = document.getElementById('typing-text');
+
+        function typeEffect() {
+            const currentRole = roles[roleIndex];
+            if (isDeleting) {
+                typingEl.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingEl.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let speed = isDeleting ? 45 : 85;
+
+            if (!isDeleting && charIndex === currentRole.length) {
+                speed = 1800; // Pause at full word
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                speed = 400;
+            }
+
+            setTimeout(typeEffect, speed);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            typeEffect();
+        });
+
+        function handleAvatarError(img) {
+            img.onerror = null;
+            img.src = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e293b"/></linearGradient></defs><rect width="200" height="200" fill="url(#g)"/><circle cx="100" cy="76" r="32" fill="#38bdf8" opacity="0.85"/><path d="M44 176 C44 134, 156 134, 156 176 Z" fill="#06b6d4" opacity="0.85"/></svg>');
+        }
+
+        // 4. Interactive 3D-Tilt Profile Card
+        const tiltCard = document.getElementById('profile-tilt-card');
+        if (tiltCard) {
+            tiltCard.addEventListener('mousemove', (e) => {
+                const rect = tiltCard.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * -8;
+                const rotateY = ((x - centerX) / centerX) * 8;
+                tiltCard.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+
+            tiltCard.addEventListener('mouseleave', () => {
+                tiltCard.style.transform = `rotateX(0deg) rotateY(0deg)`;
+            });
+        }
+
+        // 5. Interactive Now Playing Equalizer Toggle
+        let isPlaying = true;
+        function toggleMusic(event) {
+            event.stopPropagation();
+            isPlaying = !isPlaying;
+            const eq = document.getElementById('equalizer-bars');
+            const icon = document.getElementById('music-play-icon');
+            const dot = document.getElementById('music-status-dot');
+
+            if (isPlaying) {
+                eq.classList.remove('eq-paused');
+                icon.className = 'fa-solid fa-pause';
+                dot.classList.add('bg-emerald-400', 'animate-pulse');
+                dot.classList.remove('bg-slate-500');
+            } else {
+                eq.classList.add('eq-paused');
+                icon.className = 'fa-solid fa-play';
+                dot.classList.remove('bg-emerald-400', 'animate-pulse');
+                dot.classList.add('bg-slate-500');
+            }
+        }
+
+        // 6. Interactive Mini-Game: Cyber Bug Hunter
+        let gameScore = 0;
+        let gameTime = 30;
+        let gameCombo = 0;
+        let isGameRunning = false;
+        let timerInterval = null;
+        let spawnTimeout = null;
+        const nodeStates = Array(9).fill(null);
+
+        const highScoreKey = 'sahapab_bug_hunter_highscore';
+        let highScore = parseInt(localStorage.getItem(highScoreKey) || '0', 10);
+        document.getElementById('game-highscore').textContent = highScore;
+
+        const targetTypes = [
+            { type: 'bug', icon: 'fa-solid fa-bug', color: 'text-rose-400', border: 'border-rose-500/60', bg: 'bg-rose-500/15', points: 10, label: '+10' },
+            { type: 'bug', icon: 'fa-solid fa-bug', color: 'text-rose-400', border: 'border-rose-500/60', bg: 'bg-rose-500/15', points: 10, label: '+10' },
+            { type: 'star', icon: 'fa-solid fa-star', color: 'text-amber-400', border: 'border-amber-400/70', bg: 'bg-amber-400/20', points: 25, label: '+25' },
+            { type: 'coffee', icon: 'fa-solid fa-mug-hot', color: 'text-cyan-400', border: 'border-cyan-400/70', bg: 'bg-cyan-400/20', points: 15, timeBonus: 3, label: '+15 & +3s' },
+            { type: 'bomb', icon: 'fa-solid fa-bomb', color: 'text-purple-400', border: 'border-purple-500/70', bg: 'bg-purple-500/20', points: -15, label: '-15' }
+        ];
+
+        function updateGameUI() {
+            document.getElementById('game-score').textContent = gameScore;
+            document.getElementById('game-time').textContent = `${gameTime}s`;
+            document.getElementById('game-combo').textContent = `x${gameCombo}`;
+            const pct = Math.max(0, Math.min(100, (gameTime / 30) * 100));
+            document.getElementById('game-time-bar').style.width = `${pct}%`;
+        }
+
+        function clearNode(idx) {
+            nodeStates[idx] = null;
+            const btn = document.querySelector(`.game-node[data-node="${idx}"]`);
+            if (btn) {
+                btn.className = 'game-node aspect-square rounded-2xl bg-slate-950/80 border border-white/10 hover:border-white/25 flex items-center justify-center text-3xl sm:text-4xl relative overflow-hidden transition-all active:scale-95 select-none';
+                btn.innerHTML = '';
+            }
+        }
+
+        function spawnTarget() {
+            if (!isGameRunning) return;
+
+            const emptyIndices = nodeStates
+                .map((val, idx) => (val === null ? idx : -1))
+                .filter(idx => idx !== -1);
+
+            if (emptyIndices.length > 0) {
+                const randomIdx = emptyIndices[Math.floor(Math.random() * emptyIndices.length)];
+                const target = targetTypes[Math.floor(Math.random() * targetTypes.length)];
+                nodeStates[randomIdx] = target;
+
+                const btn = document.querySelector(`.game-node[data-node="${randomIdx}"]`);
+                if (btn) {
+                    btn.className = `game-node aspect-square rounded-2xl ${target.bg} border ${target.border} flex items-center justify-center text-3xl sm:text-4xl relative overflow-hidden transition-all scale-100 active:scale-90 select-none shadow-lg`;
+                    btn.innerHTML = `<i class="${target.icon} ${target.color} animate-bounce"></i>`;
+                }
+
+                // Auto despawn after a short window (gets slightly faster as score grows)
+                const stayDuration = Math.max(700, 1250 - Math.floor(gameScore / 40) * 60);
+                setTimeout(() => {
+                    if (nodeStates[randomIdx] === target) {
+                        clearNode(randomIdx);
+                    }
+                }, stayDuration);
+            }
+
+            const nextDelay = Math.max(380, 720 - Math.floor(gameScore / 50) * 40);
+            spawnTimeout = setTimeout(spawnTarget, nextDelay);
+        }
+
+        function showFloatingScore(idx, text, isPositive) {
+            const btn = document.querySelector(`.game-node[data-node="${idx}"]`);
+            if (!btn) return;
+            const pop = document.createElement('span');
+            pop.className = `score-popup text-sm sm:text-base ${isPositive ? 'text-emerald-300' : 'text-rose-400'}`;
+            pop.textContent = text;
+            btn.appendChild(pop);
+            setTimeout(() => pop.remove(), 650);
+        }
+
+        function hitNode(idx) {
+            if (!isGameRunning) return;
+            const target = nodeStates[idx];
+            if (!target) {
+                // Missed click resets combo
+                gameCombo = 0;
+                updateGameUI();
+                return;
+            }
+
+            if (target.type === 'bomb') {
+                gameScore = Math.max(0, gameScore + target.points);
+                gameCombo = 0;
+                clearNode(idx);
+                showFloatingScore(idx, target.label, false);
+            } else {
+                gameCombo += 1;
+                const comboBonus = gameCombo >= 3 ? Math.floor(gameCombo / 3) * 2 : 0;
+                const earned = target.points + comboBonus;
+                gameScore += earned;
+
+                if (target.timeBonus) {
+                    gameTime = Math.min(35, gameTime + target.timeBonus);
+                }
+
+                clearNode(idx);
+                showFloatingScore(idx, comboBonus > 0 ? `+${earned}` : target.label, true);
+            }
+
+            if (gameScore > highScore) {
+                highScore = gameScore;
+                localStorage.setItem(highScoreKey, String(highScore));
+                document.getElementById('game-highscore').textContent = highScore;
+            }
+
+            updateGameUI();
+        }
+
+        function startBugGame() {
+            clearInterval(timerInterval);
+            clearTimeout(spawnTimeout);
+            for (let i = 0; i < 9; i++) clearNode(i);
+
+            gameScore = 0;
+            gameTime = 30;
+            gameCombo = 0;
+            isGameRunning = true;
+            updateGameUI();
+
+            document.getElementById('game-overlay').classList.add('hidden');
+
+            spawnTarget();
+            timerInterval = setInterval(() => {
+                gameTime -= 1;
+                updateGameUI();
+                if (gameTime <= 0) {
+                    endBugGame();
+                }
+            }, 1000);
+        }
+
+        function endBugGame() {
+            isGameRunning = false;
+            clearInterval(timerInterval);
+            clearTimeout(spawnTimeout);
+            for (let i = 0; i < 9; i++) clearNode(i);
+
+            const overlay = document.getElementById('game-overlay');
+            document.getElementById('game-overlay-icon').innerHTML = '<i class="fa-solid fa-trophy"></i>';
+            document.getElementById('game-overlay-title').textContent = `หมดเวลา! คะแนนของคุณ: ${gameScore}`;
+            document.getElementById('game-overlay-desc').textContent =
+                gameScore >= highScore && gameScore > 0
+                    ? 'สุดยอด! คุณทำลายสถิติสูงสุดใหม่สำเร็จแล้ว 🎉'
+                    : `สถิติสูงสุดปัจจุบันคือ ${highScore} คะแนน ลองเล่นอีกครั้งไหม?`;
+            document.getElementById('game-start-btn').innerHTML = '<i class="fa-solid fa-rotate-right text-xs"></i><span>เล่นอีกครั้ง</span>';
+            overlay.classList.remove('hidden');
+        }
+
+        // 7. One-Click Copy to Clipboard & Toast Notification
+        let toastTimeout;
+        function copyContact(text) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-subtext').textContent = text;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // 8. Smooth Scroll-Reveal Animations via IntersectionObserver
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
